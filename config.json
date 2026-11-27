@@ -23,8 +23,8 @@
     },
     {
       "day": "Wednesday",
-      "time": "09:15",
-      "activity": "CAF",
+      "time": "12:30",
+      "activity": "Body Balance",
       "duration_minutes": 45,
       "enabled": true
     },
@@ -37,8 +37,8 @@
     },
     {
       "day": "Friday",
-      "time": "09:15",
-      "activity": "RPM",
+      "time": "18:30",
+      "activity": "Body Balance",
       "duration_minutes": 45,
       "enabled": true
     },

@@ -152,9 +152,18 @@ export class ResamaniaAuth {
         return false;
       }
 
-      // Navigate to login page
-      await page.goto(loginUrl, { waitUntil: 'networkidle' });
-      await page.waitForTimeout(1000);
+      // Let the member app redirect to its own (current) OAuth login page;
+      // the hardcoded login_url client_id gets "Connexion interdite."
+      const planningUrl = this.config.resamania?.planning_url;
+      if (planningUrl) {
+        await page.goto(planningUrl, { waitUntil: 'networkidle' });
+        await page.waitForTimeout(1000);
+      }
+      if (!(await page.$('input[type="text"]'))) {
+        await page.goto(loginUrl, { waitUntil: 'networkidle' });
+        await page.waitForTimeout(1000);
+      }
+      console.log(`Login page: ${page.url()}`);
 
       // STEP 1: Fill in email
       console.log('Filling in login credentials...');
